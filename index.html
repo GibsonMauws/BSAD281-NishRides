@@ -4,324 +4,99 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102b4e">
-  <meta name="description" content="Find and post shared rides from StFX in Antigonish.">
-  <title>NishRides — Find your ride</title>
+  <meta name="description" content="Find, post, and explore shared rides from StFX in Antigonish.">
+  <title>NishRides — StFX rideshare</title>
   <style>
-    :root {
-      --cream: #fbf7ed;
-      --paper: #fffdf8;
-      --navy: #102b4e;
-      --navy-soft: #294361;
-      --orange: #b94d20;
-      --orange-dark: #983b17;
-      --orange-pale: #f7e6d9;
-      --muted: #657181;
-      --line: #e8e1d5;
-      --shadow: 0 14px 38px rgba(16, 43, 78, .08);
-    }
-    * { box-sizing: border-box; }
-    body { margin: 0; min-height: 100vh; background: var(--cream); color: var(--navy); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-    button, input, select { font: inherit; }
-    button { -webkit-tap-highlight-color: transparent; }
-    .container { width: min(1050px, calc(100% - 40px)); margin-inline: auto; }
-    header { border-bottom: 1px solid var(--line); background: rgba(251, 247, 237, .95); }
-    .nav { min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 20px; }
-    .brand { display: flex; align-items: center; gap: 10px; color: var(--navy); font-size: 21px; font-weight: 850; letter-spacing: -.7px; text-decoration: none; white-space: nowrap; }
-    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 12px; background: var(--orange); color: white; font-size: 20px; }
-    .campus-label { color: var(--muted); font-size: 13px; white-space: nowrap; }
-    .tabs { display: flex; align-items: center; gap: 5px; padding: 5px; border: 1px solid var(--line); border-radius: 13px; background: var(--paper); }
-    .tab { padding: 9px 13px; border: 0; border-radius: 9px; background: transparent; color: var(--navy-soft); font-size: 12px; font-weight: 800; cursor: pointer; }
-    .tab[aria-selected="true"] { background: var(--navy); color: white; }
-    main { padding: 48px 0 76px; }
-    .intro { max-width: 700px; margin-bottom: 28px; }
-    .eyebrow { color: var(--orange); font-size: 11px; font-weight: 850; letter-spacing: 1.5px; text-transform: uppercase; }
-    h1 { margin: 10px 0 11px; color: var(--navy); font-size: clamp(36px, 6vw, 54px); line-height: 1.05; letter-spacing: -2.5px; }
-    .intro p { max-width: 590px; margin: 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
-    .filters { display: grid; grid-template-columns: 1fr 1fr auto; align-items: end; gap: 14px; padding: 17px; background: var(--paper); border: 1px solid var(--line); border-radius: 18px; box-shadow: 0 5px 20px rgba(16, 43, 78, .035); }
-    .field label { display: block; margin: 0 0 7px; color: var(--navy-soft); font-size: 11px; font-weight: 800; letter-spacing: .5px; text-transform: uppercase; }
-    .field input, .field select { width: 100%; min-height: 45px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; outline: none; background: white; color: var(--navy); }
-    .field input:focus, .field select:focus { border-color: var(--orange); box-shadow: 0 0 0 3px rgba(185, 77, 32, .12); }
-    .clear-button { min-height: 45px; padding: 0 16px; border: 1px solid var(--line); border-radius: 10px; background: transparent; color: var(--navy); font-weight: 700; cursor: pointer; }
-    .clear-button:hover { border-color: var(--orange); color: var(--orange-dark); }
-    .list-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 15px; margin: 33px 0 15px; }
-    .list-heading h2 { margin: 0; font-size: 20px; letter-spacing: -.5px; }
-    .result-count { color: var(--muted); font-size: 12px; }
-    .ride-list { display: grid; gap: 13px; }
-    .ride-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 21px 23px; border: 1px solid var(--line); border-radius: 17px; background: var(--paper); box-shadow: 0 6px 20px rgba(16, 43, 78, .035); transition: transform .18s ease, box-shadow .18s ease; }
-    .ride-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
-    .ride-topline { display: flex; align-items: center; flex-wrap: wrap; gap: 9px; }
-    .destination { margin: 0; color: var(--navy); font-size: 20px; font-weight: 820; letter-spacing: -.4px; }
-    .tag { padding: 5px 9px; border-radius: 999px; background: var(--orange-pale); color: var(--orange-dark); font-size: 10px; font-weight: 850; letter-spacing: .25px; }
-    .ride-details { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 11px; color: var(--muted); font-size: 13px; }
-    .detail { display: inline-flex; align-items: center; gap: 6px; }
-    .driver { margin-top: 11px; color: var(--navy-soft); font-size: 12px; font-weight: 650; }
-    .ride-action { min-width: 150px; text-align: right; }
-    .price { margin-bottom: 8px; color: var(--navy); font-size: 19px; font-weight: 850; }
-    .price small { color: var(--muted); font-size: 10px; font-weight: 550; }
-    .seats { display: block; margin: 0 0 10px; color: var(--muted); font-size: 11px; }
-    .seats strong { color: var(--navy); }
-    .reserve, .submit-button { min-height: 42px; padding: 0 16px; border: 0; border-radius: 10px; background: var(--orange); color: white; font-size: 12px; font-weight: 800; cursor: pointer; transition: background .16s, transform .16s; }
-    .reserve:hover:not(:disabled), .submit-button:hover { transform: translateY(-1px); background: var(--orange-dark); }
-    .reserve:disabled { background: #d3cec4; color: #65645f; cursor: not-allowed; }
-    .empty { display: none; padding: 34px 20px; border: 1px dashed #d8cdbb; border-radius: 16px; color: var(--muted); text-align: center; line-height: 1.6; }
-    .note { margin-top: 20px; padding: 13px 15px; border-left: 3px solid var(--orange); background: #f5eee2; color: var(--navy-soft); font-size: 12px; line-height: 1.55; }
-    .post-intro { margin-bottom: 23px; }
-    .post-form { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--paper); box-shadow: 0 6px 20px rgba(16, 43, 78, .035); }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-    .form-grid .field label { font-size: 11px; }
-    .form-grid .field input, .form-grid .field select { min-height: 48px; }
-    .field-hint { display: block; margin-top: 6px; color: var(--muted); font-size: 11px; line-height: 1.45; }
-    .form-footer { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
-    .form-note { max-width: 520px; color: var(--muted); font-size: 12px; line-height: 1.5; }
-    .submit-button { min-height: 46px; padding: 0 20px; font-size: 13px; }
-    [hidden] { display: none !important; }
-    footer { padding: 20px 0 27px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
-    .toast { position: fixed; z-index: 3; left: 50%; bottom: 22px; max-width: calc(100% - 32px); padding: 13px 18px; transform: translate(-50%, 15px); border-radius: 12px; background: var(--navy); color: white; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: .2s ease; box-shadow: var(--shadow); }
-    .toast.show { transform: translate(-50%, 0); opacity: 1; }
-    @media (max-width: 720px) {
-      .container { width: min(100% - 30px, 560px); }
-      .nav { min-height: 68px; flex-wrap: wrap; gap: 10px; padding: 10px 0; }.campus-label { display: none; }.tabs { margin-left: auto; }
-      main { padding: 38px 0 55px; }.intro p { font-size: 14px; }
-      .filters { grid-template-columns: 1fr 1fr; gap: 11px; padding: 13px; }.clear-button { grid-column: 1 / -1; }
-      .ride-card { grid-template-columns: 1fr; gap: 14px; padding: 18px; }.ride-action { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-width: 0; padding-top: 12px; border-top: 1px solid var(--line); text-align: left; }.price { margin: 0; }.seats { margin: 0 auto 0 0; }
-    }
-    @media (max-width: 480px) {
-      .brand { font-size: 19px; }.tabs { gap: 2px; padding: 4px; }.tab { padding: 9px 10px; font-size: 11px; }
-      .form-grid { grid-template-columns: 1fr; gap: 14px; }.post-form { padding: 17px; }.form-footer { align-items: stretch; flex-direction: column; }.submit-button { width: 100%; }
-      .ride-action { flex-wrap: wrap; }.reserve { min-width: 125px; }
-    }
-    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+    :root{--cream:#fbf7ed;--paper:#fffdf8;--navy:#102b4e;--navy-soft:#294361;--orange:#b94d20;--orange-dark:#983b17;--orange-pale:#f7e6d9;--muted:#657181;--line:#e8e1d5;--shadow:0 14px 38px rgba(16,43,78,.08)}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--cream);color:var(--navy);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,select{font:inherit}button{-webkit-tap-highlight-color:transparent}.container{width:min(1050px,calc(100% - 40px));margin-inline:auto}
+    header{border-bottom:1px solid var(--line);background:rgba(251,247,237,.96)}.nav{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;align-items:center;gap:10px;color:var(--navy);font-size:21px;font-weight:850;letter-spacing:-.7px;text-decoration:none;white-space:nowrap}.brand-mark{width:36px;height:36px;display:grid;place-items:center;border-radius:12px;background:var(--orange);color:white;font-size:20px}.campus-label{color:var(--muted);font-size:12px;white-space:nowrap}
+    .tabs{display:flex;align-items:center;gap:4px;padding:5px;border:1px solid var(--line);border-radius:13px;background:var(--paper)}.tab{padding:9px 12px;border:0;border-radius:9px;background:transparent;color:var(--navy-soft);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}.tab[aria-selected=true]{background:var(--navy);color:white}
+    main{padding:47px 0 74px}.intro{max-width:700px;margin-bottom:28px}.eyebrow{color:var(--orange);font-size:11px;font-weight:850;letter-spacing:1.5px;text-transform:uppercase}h1{margin:10px 0 11px;color:var(--navy);font-size:clamp(36px,6vw,54px);line-height:1.05;letter-spacing:-2.5px}.intro p{max-width:620px;margin:0;color:var(--muted);font-size:15px;line-height:1.65}
+    .filters{display:grid;grid-template-columns:1fr 1fr auto;align-items:end;gap:14px;padding:17px;background:var(--paper);border:1px solid var(--line);border-radius:18px;box-shadow:0 5px 20px rgba(16,43,78,.035)}.field label{display:block;margin:0 0 7px;color:var(--navy-soft);font-size:11px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}.field input,.field select{width:100%;min-height:45px;padding:0 12px;border:1px solid var(--line);border-radius:10px;outline:none;background:white;color:var(--navy)}.field input:focus,.field select:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(185,77,32,.12)}.clear-button{min-height:45px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--navy);font-weight:700;cursor:pointer}.clear-button:hover{border-color:var(--orange);color:var(--orange-dark)}
+    .list-heading{display:flex;justify-content:space-between;align-items:baseline;gap:15px;margin:33px 0 15px}.list-heading h2{margin:0;font-size:20px;letter-spacing:-.5px}.result-count{color:var(--muted);font-size:12px}.ride-list{display:grid;gap:13px}.ride-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;padding:21px 23px;border:1px solid var(--line);border-radius:17px;background:var(--paper);box-shadow:0 6px 20px rgba(16,43,78,.035);transition:transform .18s,box-shadow .18s}.ride-card:hover{transform:translateY(-2px);box-shadow:var(--shadow)}.ride-topline{display:flex;align-items:center;flex-wrap:wrap;gap:9px}.destination{margin:0;color:var(--navy);font-size:20px;font-weight:820;letter-spacing:-.4px}.tag{padding:5px 9px;border-radius:999px;background:var(--orange-pale);color:var(--orange-dark);font-size:10px;font-weight:850;letter-spacing:.25px}.ride-details{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:11px;color:var(--muted);font-size:13px}.driver{margin-top:11px;color:var(--navy-soft);font-size:12px;font-weight:650}.ride-action{min-width:155px;text-align:right}.price{margin-bottom:8px;color:var(--navy);font-size:19px;font-weight:850}.price small{color:var(--muted);font-size:10px;font-weight:550}.seats{display:block;margin:0 0 10px;color:var(--muted);font-size:11px}.seats strong{color:var(--navy)}.reserve,.submit-button{min-height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--orange);color:white;font-size:12px;font-weight:800;cursor:pointer;transition:background .16s,transform .16s}.reserve:hover:not(:disabled),.submit-button:hover{transform:translateY(-1px);background:var(--orange-dark)}.reserve:disabled{background:#d3cec4;color:#65645f;cursor:not-allowed}.empty{display:none;padding:34px 20px;border:1px dashed #d8cdbb;border-radius:16px;color:var(--muted);text-align:center;line-height:1.6}.note{margin-top:20px;padding:13px 15px;border-left:3px solid var(--orange);background:#f5eee2;color:var(--navy-soft);font-size:12px;line-height:1.55}
+    .post-intro{margin-bottom:23px}.post-form{padding:24px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 6px 20px rgba(16,43,78,.035)}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field-hint{display:block;margin-top:6px;color:var(--muted);font-size:11px;line-height:1.45}.form-footer{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}.form-note{max-width:520px;color:var(--muted);font-size:12px;line-height:1.5}.submit-button{min-height:46px;padding:0 20px;font-size:13px}
+    .stats-intro{margin-bottom:27px}.metric-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.metric{min-height:175px;padding:22px;border:1px solid var(--line);border-radius:17px;background:var(--paper);box-shadow:0 6px 20px rgba(16,43,78,.035)}.metric-label{color:var(--muted);font-size:11px;font-weight:800;letter-spacing:.8px;text-transform:uppercase}.metric-value{margin:17px 0 7px;color:var(--navy);font-size:34px;font-weight:850;letter-spacing:-1.5px}.metric-value.untracked{font-size:25px;letter-spacing:-.8px}.metric-detail{color:var(--muted);font-size:12px;line-height:1.5}.network-explainer{margin-top:24px;padding:24px;border-radius:18px;background:var(--navy);color:white}.network-explainer h2{margin:0 0 10px;font-size:22px;letter-spacing:-.5px}.network-explainer>p{max-width:790px;margin:0;color:#e1e8ef;font-size:14px;line-height:1.7}.benefits{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.benefit{padding:17px;border-radius:13px;background:rgba(255,255,255,.09)}.benefit h3{margin:0 0 7px;color:#ffd2b8;font-size:14px}.benefit p{margin:0;color:#e1e8ef;font-size:12px;line-height:1.6}.stats-caveat{margin-top:15px;color:var(--muted);font-size:11px;line-height:1.5}
+    [hidden]{display:none!important}footer{padding:20px 0 27px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}.toast{position:fixed;z-index:3;left:50%;bottom:22px;max-width:calc(100% - 32px);padding:13px 18px;transform:translate(-50%,15px);border-radius:12px;background:var(--navy);color:white;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow)}.toast.show{transform:translate(-50%,0);opacity:1}
+    @media(max-width:760px){.container{width:min(100% - 30px,560px)}.nav{min-height:68px;flex-wrap:wrap;gap:10px;padding:10px 0}.campus-label{display:none}.tabs{margin-left:auto}main{padding:38px 0 55px}.intro p{font-size:14px}.filters{grid-template-columns:1fr 1fr;gap:11px;padding:13px}.clear-button{grid-column:1/-1}.ride-card{grid-template-columns:1fr;gap:14px;padding:18px}.ride-action{display:flex;align-items:center;justify-content:space-between;gap:10px;min-width:0;padding-top:12px;border-top:1px solid var(--line);text-align:left}.price{margin:0}.seats{margin:0 auto 0 0}.metric-grid{grid-template-columns:1fr}.metric{min-height:0}.metric-value{margin:12px 0 4px}.benefits{grid-template-columns:1fr}}
+    @media(max-width:480px){.brand{font-size:19px}.tabs{gap:2px;padding:4px}.tab{padding:9px 8px;font-size:10px}.form-grid{grid-template-columns:1fr;gap:14px}.post-form{padding:17px}.form-footer{align-items:stretch;flex-direction:column}.submit-button{width:100%}.ride-action{flex-wrap:wrap}.reserve{min-width:125px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
-  <header>
-    <nav class="nav container" aria-label="Main navigation">
-      <a class="brand" href="#" aria-label="NishRides home"><span class="brand-mark" aria-hidden="true">↗</span>NishRides</a>
-      <div class="tabs" role="tablist" aria-label="Rideshare pages">
-        <button class="tab" id="find-tab" type="button" role="tab" aria-selected="true" aria-controls="find-panel">Find a Ride</button>
-        <button class="tab" id="post-tab" type="button" role="tab" aria-selected="false" aria-controls="post-panel" tabindex="-1">Post a Ride</button>
-      </div>
-      <span class="campus-label">StFX · Antigonish, Nova Scotia</span>
-    </nav>
-  </header>
-
+  <header><nav class="nav container" aria-label="Main navigation">
+    <a class="brand" href="#" aria-label="NishRides home"><span class="brand-mark" aria-hidden="true">↗</span>NishRides</a>
+    <div class="tabs" role="tablist" aria-label="Rideshare pages">
+      <button class="tab" id="find-tab" type="button" role="tab" aria-selected="true" aria-controls="find-panel">Find a Ride</button>
+      <button class="tab" id="post-tab" type="button" role="tab" aria-selected="false" aria-controls="post-panel" tabindex="-1">Post a Ride</button>
+      <button class="tab" id="network-tab" type="button" role="tab" aria-selected="false" aria-controls="network-panel" tabindex="-1">Network &amp; Stats</button>
+    </div>
+    <span class="campus-label">StFX · Antigonish, Nova Scotia</span>
+  </nav></header>
   <main class="container">
     <section id="find-panel" role="tabpanel" aria-labelledby="find-tab">
-      <div class="intro">
-        <div class="eyebrow">A seat for the journey</div>
-        <h1>Where are you headed?</h1>
-        <p>Find an upcoming ride from Antigonish, choose your destination and date, and reserve a seat with fellow StFX students.</p>
+      <div class="intro"><div class="eyebrow">A seat for the journey</div><h1>Where are you headed?</h1><p>Find an upcoming ride from Antigonish, choose your destination and date, and reserve a seat with fellow StFX students.</p></div>
+      <div class="filters" aria-label="Filter upcoming rides">
+        <div class="field"><label for="destination-filter">Destination</label><select id="destination-filter"><option value="">All destinations</option><option>Halifax Airport</option><option>Downtown Halifax</option><option>Truro</option><option>Sydney</option></select></div>
+        <div class="field"><label for="date-filter">Travel date</label><input id="date-filter" type="date" aria-label="Filter by travel date"></div>
+        <button class="clear-button" id="clear-filters" type="button">Clear filters</button>
       </div>
-      <section aria-label="Filter upcoming rides">
-        <div class="filters">
-          <div class="field"><label for="destination-filter">Destination</label><select id="destination-filter"><option value="">All destinations</option><option>Halifax Airport</option><option>Downtown Halifax</option><option>Truro</option><option>Sydney</option></select></div>
-          <div class="field"><label for="date-filter">Travel date</label><input id="date-filter" type="date" aria-label="Filter by travel date"></div>
-          <button class="clear-button" id="clear-filters" type="button">Clear filters</button>
-        </div>
-      </section>
-      <section aria-labelledby="rides-heading">
-        <div class="list-heading"><h2 id="rides-heading">Upcoming rides</h2><span class="result-count" id="result-count" aria-live="polite"></span></div>
-        <div class="ride-list" id="ride-list" aria-live="polite"></div>
-        <div class="empty" id="empty-state">No upcoming rides match those filters.<br>Try another destination or date, or post a ride of your own.</div>
-        <p class="note">Prototype note: listings are saved in this browser only. Reservations and posted rides are not sent to drivers or shared with other users.</p>
-      </section>
+      <section aria-labelledby="rides-heading"><div class="list-heading"><h2 id="rides-heading">Upcoming rides</h2><span class="result-count" id="result-count" aria-live="polite"></span></div><div class="ride-list" id="ride-list" aria-live="polite"></div><div class="empty" id="empty-state">No upcoming rides match those filters.<br>Try another destination or date, or post a ride of your own.</div><p class="note">Prototype note: listings are saved in this browser only. Reservations and posted rides are not sent to drivers or shared with other users.</p></section>
     </section>
-
     <section id="post-panel" role="tabpanel" aria-labelledby="post-tab" hidden>
-      <div class="intro post-intro">
-        <div class="eyebrow">Driving from campus?</div>
-        <h1>Share your open seats.</h1>
-        <p>Post your trip details for the StFX community. Your new listing will appear at the top of Find a Ride.</p>
+      <div class="intro post-intro"><div class="eyebrow">Driving from campus?</div><h1>Share your open seats.</h1><p>Post your trip details for the StFX community. Your new listing will appear at the top of Find a Ride.</p></div>
+      <form class="post-form" id="post-form"><div class="form-grid">
+        <div class="field"><label for="driver-name">Full name</label><input id="driver-name" name="driver" type="text" autocomplete="name" maxlength="80" placeholder="Your first and last name" required></div>
+        <div class="field"><label for="pickup">Pickup spot on campus</label><input id="pickup" name="pickup" type="text" maxlength="120" placeholder="e.g. Bloomfield Centre, main entrance" required><span class="field-hint">Be specific so passengers know where to meet you.</span></div>
+        <div class="field"><label for="post-destination">Destination</label><select id="post-destination" name="destination" required><option value="">Choose a destination</option><option>Halifax Airport</option><option>Downtown Halifax</option><option>Truro</option><option>Sydney</option></select></div>
+        <div class="field"><label for="post-date">Departure date</label><input id="post-date" name="date" type="date" required></div>
+        <div class="field"><label for="departure-time">Departure time</label><input id="departure-time" name="time" type="time" required></div>
+        <div class="field"><label for="open-seats">Open seats</label><input id="open-seats" name="seats" type="number" min="1" max="8" step="1" placeholder="1–8" required><span class="field-hint">Number of passengers you can take.</span></div>
+        <div class="field"><label for="gas-cost">Estimated total gas cost (CAD)</label><input id="gas-cost" name="gasCost" type="number" min="0.01" max="10000" step="0.01" placeholder="e.g. 80.00" required><span class="field-hint">The estimate per seat is total gas cost divided by open seats.</span></div>
+      </div><div class="form-footer"><span class="form-note">Prototype only: your trip is stored in this browser and is not published to a live ride network.</span><button class="submit-button" type="submit">Post ride <span aria-hidden="true">→</span></button></div></form>
+    </section>
+    <section id="network-panel" role="tabpanel" aria-labelledby="network-tab" hidden>
+      <div class="intro stats-intro"><div class="eyebrow">Better rides, together</div><h1>A stronger ride network.</h1><p>See how the NishRides community is growing, and why every student who joins makes it easier to get where you're going.</p></div>
+      <div class="metric-grid" aria-label="NishRides network statistics">
+        <article class="metric"><div class="metric-label">Active users</div><div class="metric-value untracked" id="active-users">Not tracked</div><div class="metric-detail">Requires shared accounts or analytics. This browser-only prototype cannot count unique users.</div></article>
+        <article class="metric"><div class="metric-label">Rides out of Antigonish this week</div><div class="metric-value" id="weekly-rides">0</div><div class="metric-detail">Upcoming rides listed for the next 7 days, including sample listings and rides posted in this browser.</div></article>
+        <article class="metric"><div class="metric-label">Average wait to find a ride</div><div class="metric-value untracked" id="average-wait">Not tracked</div><div class="metric-detail">Would require timestamps for ride searches and successful matches.</div></article>
       </div>
-      <form class="post-form" id="post-form">
-        <div class="form-grid">
-          <div class="field"><label for="driver-name">Full name</label><input id="driver-name" name="driver" type="text" autocomplete="name" maxlength="80" placeholder="Your first and last name" required></div>
-          <div class="field"><label for="pickup">Pickup spot on campus</label><input id="pickup" name="pickup" type="text" maxlength="120" placeholder="e.g. Bloomfield Centre, main entrance" required><span class="field-hint">Be specific so passengers know where to meet you.</span></div>
-          <div class="field"><label for="post-destination">Destination</label><select id="post-destination" name="destination" required><option value="">Choose a destination</option><option>Halifax Airport</option><option>Downtown Halifax</option><option>Truro</option><option>Sydney</option></select></div>
-          <div class="field"><label for="post-date">Departure date</label><input id="post-date" name="date" type="date" required></div>
-          <div class="field"><label for="departure-time">Departure time</label><input id="departure-time" name="time" type="time" required></div>
-          <div class="field"><label for="open-seats">Open seats</label><input id="open-seats" name="seats" type="number" min="1" max="8" step="1" placeholder="1–8" required><span class="field-hint">Number of passengers you can take.</span></div>
-          <div class="field"><label for="gas-cost">Estimated total gas cost (CAD)</label><input id="gas-cost" name="gasCost" type="number" min="0.01" max="10000" step="0.01" placeholder="e.g. 80.00" required><span class="field-hint">We'll show an approximate cost per seat by dividing by open seats.</span></div>
-        </div>
-        <div class="form-footer"><span class="form-note">Prototype only: your trip is stored in this browser and is not published to a live ride network.</span><button class="submit-button" type="submit">Post ride <span aria-hidden="true">→</span></button></div>
-      </form>
+      <section class="network-explainer" aria-labelledby="network-benefits-heading"><h2 id="network-benefits-heading">More students make every trip work better.</h2><p>NishRides gets more useful as the campus community grows. More riders give drivers a better chance of filling seats and sharing fuel costs. More drivers mean riders have more destinations, departure times, and pickup options to choose from.</p><div class="benefits"><article class="benefit"><h3>For drivers</h3><p>Reach more students who are already heading your way, fill open seats, and share the estimated cost of gas across the group.</p></article><article class="benefit"><h3>For riders</h3><p>Find more trips that fit your schedule, compare options, and spend less time waiting for someone headed to your destination.</p></article></div></section>
+      <p class="stats-caveat">Metrics are limited to data available in this browser. Active users and average wait time are intentionally marked as untracked—not estimated—because this prototype has no shared database, login, or matching-time tracking.</p>
     </section>
   </main>
-
   <footer><div class="container">NishRides · A student rideshare prototype for the StFX community.</div></footer>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-
   <script>
-    const daysFromToday = days => {
-      const date = new Date();
-      date.setHours(12, 0, 0, 0);
-      date.setDate(date.getDate() + days);
-      return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
-    };
-    const rides = [
-      { id: 'airport-1', destination: 'Halifax Airport', date: daysFromToday(1), time: '08:30', price: 32, seats: 2, driver: 'Morgan R.', pickup: 'Bloomfield Centre', car: 'Direct · SUV', sample: true },
-      { id: 'halifax-1', destination: 'Downtown Halifax', date: daysFromToday(2), time: '10:00', price: 24, seats: 3, driver: 'Ethan P.', pickup: 'Schwartz School of Business', car: 'Via Truro · Sedan', sample: true },
-      { id: 'truro-1', destination: 'Truro', date: daysFromToday(3), time: '13:15', price: 12, seats: 1, driver: 'Sam K.', pickup: 'Bloomfield Centre', car: 'Quick trip · Hatchback', sample: true },
-      { id: 'sydney-1', destination: 'Sydney', date: daysFromToday(4), time: '09:00', price: 29, seats: 2, driver: 'Riley T.', pickup: 'Keating Centre', car: 'Coastal route · Sedan', sample: true },
-      { id: 'airport-2', destination: 'Halifax Airport', date: daysFromToday(6), time: '05:45', price: 35, seats: 1, driver: 'Jordan M.', pickup: 'Bloomfield Centre', car: 'Early departure · SUV', sample: true },
-      { id: 'halifax-2', destination: 'Downtown Halifax', date: daysFromToday(8), time: '15:00', price: 22, seats: 2, driver: 'Casey D.', pickup: 'Schwartz School of Business', car: 'After class · Sedan', sample: true }
+    const daysFromToday=days=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+days);return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+    const rides=[
+      {id:'airport-1',destination:'Halifax Airport',date:daysFromToday(1),time:'08:30',price:32,seats:2,driver:'Morgan R.',pickup:'Bloomfield Centre',car:'Direct · SUV',sample:true},
+      {id:'halifax-1',destination:'Downtown Halifax',date:daysFromToday(2),time:'10:00',price:24,seats:3,driver:'Ethan P.',pickup:'Schwartz School of Business',car:'Via Truro · Sedan',sample:true},
+      {id:'truro-1',destination:'Truro',date:daysFromToday(3),time:'13:15',price:12,seats:1,driver:'Sam K.',pickup:'Bloomfield Centre',car:'Quick trip · Hatchback',sample:true},
+      {id:'sydney-1',destination:'Sydney',date:daysFromToday(4),time:'09:00',price:29,seats:2,driver:'Riley T.',pickup:'Keating Centre',car:'Coastal route · Sedan',sample:true},
+      {id:'airport-2',destination:'Halifax Airport',date:daysFromToday(6),time:'05:45',price:35,seats:1,driver:'Jordan M.',pickup:'Bloomfield Centre',car:'Early departure · SUV',sample:true},
+      {id:'halifax-2',destination:'Downtown Halifax',date:daysFromToday(8),time:'15:00',price:22,seats:2,driver:'Casey D.',pickup:'Schwartz School of Business',car:'After class · Sedan',sample:true}
     ];
-
-    const ridesStorageKey = 'nishrides-posted-rides-v1';
-    const reservationsStorageKey = 'nishrides-reserved-seats-v1';
-    function readStorage(key, fallback) {
-      try {
-        const value = JSON.parse(localStorage.getItem(key) || 'null');
-        return value ?? fallback;
-      } catch { return fallback; }
-    }
-    const postedRides = readStorage(ridesStorageKey, []).filter(ride => ride && ride.id && ride.date && ride.destination);
-    let reservations = readStorage(reservationsStorageKey, {});
-    if (!reservations || typeof reservations !== 'object' || Array.isArray(reservations)) reservations = {};
-    const rideList = document.getElementById('ride-list');
-    const destinationFilter = document.getElementById('destination-filter');
-    const dateFilter = document.getElementById('date-filter');
-    const emptyState = document.getElementById('empty-state');
-    const countLabel = document.getElementById('result-count');
-    const formatDate = date => new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-    const formatTime = time => {
-      const [hour, minute] = time.split(':').map(Number);
-      return new Date(2000, 0, 1, hour, minute).toLocaleTimeString(undefined, { hour: 'numeric', minute: '2-digit' });
-    };
-    const escapeHTML = value => String(value).replace(/[&<>"']/g, character => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]));
-
-    function renderRides() {
-      const destination = destinationFilter.value;
-      const date = dateFilter.value;
-      const today = daysFromToday(0);
-      const matches = [...postedRides, ...rides].filter(ride =>
-        ride.date >= today && (!destination || ride.destination === destination) && (!date || ride.date === date)
-      ).sort((a, b) => {
-        if (Boolean(a.sample) !== Boolean(b.sample)) return a.sample ? 1 : -1;
-        if (!a.sample && !b.sample) return (b.createdAt || 0) - (a.createdAt || 0);
-        return a.date.localeCompare(b.date) || a.time.localeCompare(b.time);
-      });
-
-      rideList.innerHTML = matches.map(ride => {
-        const seats = Math.max(0, Number(ride.seats) || 0);
-        const seatsLeft = Math.max(0, seats - (Number(reservations[ride.id]) || 0));
-        const full = seatsLeft === 0;
-        const cost = Number(ride.gasCost ?? ride.price) || 0;
-        const perSeat = seats ? cost / seats : cost;
-        const driverName = escapeHTML(ride.driver);
-        const pickup = escapeHTML(ride.pickup || 'StFX campus');
-        const destinationName = escapeHTML(ride.destination);
-        const vehicle = escapeHTML(ride.car || 'Driver-provided vehicle');
-        return `<article class="ride-card">
-          <div>
-            <div class="ride-topline"><h3 class="destination">${destinationName}</h3><span class="tag">${ride.sample ? 'SAMPLE RIDE' : 'NEW RIDE'}</span></div>
-            <div class="ride-details"><span class="detail">📍 Pickup: ${pickup}</span><span class="detail">📅 ${formatDate(ride.date)}</span><span class="detail">🕒 ${formatTime(ride.time)}</span><span class="detail">🚘 ${vehicle}</span></div>
-            <div class="driver">Driver: ${driverName}</div>
-          </div>
-          <div class="ride-action">
-            <div class="price">$${perSeat.toFixed(2)} <small>est. / seat</small></div>
-            <span class="seats"><strong>${seatsLeft}</strong> ${seatsLeft === 1 ? 'seat' : 'seats'} left · $${cost.toFixed(2)} total gas</span>
-            <button class="reserve" type="button" data-reserve="${escapeHTML(ride.id)}" ${full ? 'disabled' : ''}>${full ? 'Ride full' : 'Reserve seat'}</button>
-          </div>
-        </article>`;
-      }).join('');
-      emptyState.style.display = matches.length ? 'none' : 'block';
-      countLabel.textContent = `${matches.length} ${matches.length === 1 ? 'ride' : 'rides'} found`;
-    }
-
-    const tabs = [document.getElementById('find-tab'), document.getElementById('post-tab')];
-    const panels = [document.getElementById('find-panel'), document.getElementById('post-panel')];
-    function activateTab(tabToActivate, moveFocus = false) {
-      tabs.forEach((tab, index) => {
-        const active = tab === tabToActivate;
-        tab.setAttribute('aria-selected', String(active));
-        tab.tabIndex = active ? 0 : -1;
-        panels[index].hidden = !active;
-      });
-      if (moveFocus) tabToActivate.focus();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-    tabs.forEach(tab => tab.addEventListener('click', () => activateTab(tab)));
-    document.querySelector('.tabs').addEventListener('keydown', event => {
-      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
-      event.preventDefault();
-      const currentIndex = tabs.indexOf(document.activeElement);
-      const next = tabs[(currentIndex + (event.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
-      activateTab(next, true);
-    });
-
-    let toastTimer;
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
-    }
-
-    destinationFilter.addEventListener('change', renderRides);
-    dateFilter.addEventListener('input', renderRides);
-    document.getElementById('clear-filters').addEventListener('click', () => {
-      destinationFilter.value = '';
-      dateFilter.value = '';
-      renderRides();
-    });
-    rideList.addEventListener('click', event => {
-      const button = event.target.closest('[data-reserve]');
-      if (!button) return;
-      const ride = [...postedRides, ...rides].find(item => item.id === button.dataset.reserve);
-      if (!ride) return;
-      const booked = Number(reservations[ride.id]) || 0;
-      if (booked >= Number(ride.seats)) return;
-      reservations[ride.id] = booked + 1;
-      try { localStorage.setItem(reservationsStorageKey, JSON.stringify(reservations)); } catch { /* Seat count is still updated for this page session. */ }
-      renderRides();
-      showToast(`Seat reserved for ${ride.destination}. Remaining seats updated.`);
-    });
-
-    const todayString = daysFromToday(0);
-    document.getElementById('post-date').min = todayString;
-    document.getElementById('date-filter').min = todayString;
-    document.getElementById('post-form').addEventListener('submit', event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      if (!form.reportValidity()) return;
-      const data = new FormData(form);
-      const departureDate = String(data.get('date'));
-      if (departureDate < daysFromToday(0)) {
-        document.getElementById('post-date').setCustomValidity('Choose today or a future date.');
-        document.getElementById('post-date').reportValidity();
-        return;
-      }
-      document.getElementById('post-date').setCustomValidity('');
-      const seatCount = Number(data.get('seats'));
-      const gasCost = Number(data.get('gasCost'));
-      const ride = {
-        id: `posted-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-        driver: String(data.get('driver')).trim(),
-        pickup: String(data.get('pickup')).trim(),
-        destination: String(data.get('destination')),
-        date: departureDate,
-        time: String(data.get('time')),
-        seats: seatCount,
-        gasCost,
-        car: 'Driver-provided vehicle',
-        sample: false,
-        createdAt: Date.now()
-      };
-      postedRides.unshift(ride);
-      try { localStorage.setItem(ridesStorageKey, JSON.stringify(postedRides)); }
-      catch { showToast('Ride added for this session, but browser storage is unavailable.'); }
-      form.reset();
-      destinationFilter.value = '';
-      dateFilter.value = '';
-      renderRides();
-      activateTab(document.getElementById('find-tab'));
-      showToast('Your ride is posted at the top of the list.');
-    });
-
-    document.getElementById('post-date').addEventListener('input', event => event.currentTarget.setCustomValidity(''));
-    renderRides();
+    const ridesStorageKey='nishrides-posted-rides-v1', reservationsStorageKey='nishrides-reserved-seats-v1';
+    function readStorage(key,fallback){try{return JSON.parse(localStorage.getItem(key)||'null')??fallback}catch{return fallback}}
+    const postedRides=readStorage(ridesStorageKey,[]).filter(r=>r&&r.id&&r.date&&r.destination);
+    let reservations=readStorage(reservationsStorageKey,{});if(!reservations||typeof reservations!=='object'||Array.isArray(reservations))reservations={};
+    const rideList=document.getElementById('ride-list'),destinationFilter=document.getElementById('destination-filter'),dateFilter=document.getElementById('date-filter'),emptyState=document.getElementById('empty-state'),countLabel=document.getElementById('result-count');
+    const formatDate=date=>new Date(`${date}T12:00:00`).toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+    const formatTime=time=>{const [h,m]=time.split(':').map(Number);return new Date(2000,0,1,h,m).toLocaleTimeString(undefined,{hour:'numeric',minute:'2-digit'})};
+    const escapeHTML=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function renderRides(){const destination=destinationFilter.value,date=dateFilter.value,today=daysFromToday(0);const matches=[...postedRides,...rides].filter(r=>r.date>=today&&(!destination||r.destination===destination)&&(!date||r.date===date)).sort((a,b)=>{if(Boolean(a.sample)!==Boolean(b.sample))return a.sample?1:-1;if(!a.sample&&!b.sample)return(b.createdAt||0)-(a.createdAt||0);return a.date.localeCompare(b.date)||a.time.localeCompare(b.time)});rideList.innerHTML=matches.map(r=>{const seats=Math.max(0,Number(r.seats)||0),left=Math.max(0,seats-(Number(reservations[r.id])||0)),cost=Number(r.gasCost??r.price)||0,perSeat=seats?cost/seats:cost,full=left===0;return `<article class="ride-card"><div><div class="ride-topline"><h3 class="destination">${escapeHTML(r.destination)}</h3><span class="tag">${r.sample?'SAMPLE RIDE':'NEW RIDE'}</span></div><div class="ride-details"><span>📍 Pickup: ${escapeHTML(r.pickup||'StFX campus')}</span><span>📅 ${formatDate(r.date)}</span><span>🕒 ${formatTime(r.time)}</span><span>🚘 ${escapeHTML(r.car||'Driver-provided vehicle')}</span></div><div class="driver">Driver: ${escapeHTML(r.driver)}</div></div><div class="ride-action"><div class="price">$${perSeat.toFixed(2)} <small>est. / seat</small></div><span class="seats"><strong>${left}</strong> ${left===1?'seat':'seats'} left · $${cost.toFixed(2)} total gas</span><button class="reserve" type="button" data-reserve="${escapeHTML(r.id)}" ${full?'disabled':''}>${full?'Ride full':'Reserve seat'}</button></div></article>`}).join('');emptyState.style.display=matches.length?'none':'block';countLabel.textContent=`${matches.length} ${matches.length===1?'ride':'rides'} found`;updateWeeklyMetric()}
+    function updateWeeklyMetric(){const today=daysFromToday(0),limit=daysFromToday(7),upcoming=[...postedRides,...rides].filter(r=>r.date>=today&&r.date<limit).length;document.getElementById('weekly-rides').textContent=String(upcoming)}
+    const tabs=[document.getElementById('find-tab'),document.getElementById('post-tab'),document.getElementById('network-tab')],panels=[document.getElementById('find-panel'),document.getElementById('post-panel'),document.getElementById('network-panel')];
+    function activateTab(active,focus=false){tabs.forEach((tab,i)=>{const selected=tab===active;tab.setAttribute('aria-selected',String(selected));tab.tabIndex=selected?0:-1;panels[i].hidden=!selected});if(focus)active.focus();window.scrollTo({top:0,behavior:'smooth'})}
+    tabs.forEach(tab=>tab.addEventListener('click',()=>activateTab(tab)));
+    document.querySelector('.tabs').addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const index=tabs.indexOf(document.activeElement);const next=e.key==='Home'?tabs[0]:e.key==='End'?tabs.at(-1):tabs[(index+(e.key==='ArrowRight'?1:tabs.length-1))%tabs.length];activateTab(next,true)});
+    let toastTimer;function showToast(message){const toast=document.getElementById('toast');toast.textContent=message;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),3200)}
+    destinationFilter.addEventListener('change',renderRides);dateFilter.addEventListener('input',renderRides);document.getElementById('clear-filters').addEventListener('click',()=>{destinationFilter.value='';dateFilter.value='';renderRides()});
+    rideList.addEventListener('click',e=>{const button=e.target.closest('[data-reserve]');if(!button)return;const ride=[...postedRides,...rides].find(r=>r.id===button.dataset.reserve);if(!ride)return;const booked=Number(reservations[ride.id])||0;if(booked>=Number(ride.seats))return;reservations[ride.id]=booked+1;try{localStorage.setItem(reservationsStorageKey,JSON.stringify(reservations))}catch{}renderRides();showToast(`Seat reserved for ${ride.destination}. Remaining seats updated.`)});
+    const today=daysFromToday(0);document.getElementById('post-date').min=today;dateFilter.min=today;
+    document.getElementById('post-form').addEventListener('submit',e=>{e.preventDefault();const form=e.currentTarget;if(!form.reportValidity())return;const data=new FormData(form),date=String(data.get('date'));if(date<daysFromToday(0)){const input=document.getElementById('post-date');input.setCustomValidity('Choose today or a future date.');input.reportValidity();return}document.getElementById('post-date').setCustomValidity('');const ride={id:`posted-${Date.now()}-${Math.random().toString(36).slice(2,8)}`,driver:String(data.get('driver')).trim(),pickup:String(data.get('pickup')).trim(),destination:String(data.get('destination')),date,time:String(data.get('time')),seats:Number(data.get('seats')),gasCost:Number(data.get('gasCost')),car:'Driver-provided vehicle',sample:false,createdAt:Date.now()};postedRides.unshift(ride);let saved=true;try{localStorage.setItem(ridesStorageKey,JSON.stringify(postedRides))}catch{saved=false}form.reset();destinationFilter.value='';dateFilter.value='';renderRides();activateTab(document.getElementById('find-tab'));showToast(saved?'Your ride is posted at the top of the list.':'Ride added for this session; browser storage is unavailable.')});
+    document.getElementById('post-date').addEventListener('input',e=>e.currentTarget.setCustomValidity(''));renderRides();
   </script>
 </body>
 </html>
