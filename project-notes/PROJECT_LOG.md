@@ -50,3 +50,11 @@ A request to fix the seat selection issue.
 What Worked: It created what I needed.
 Nothing broke, it all operated fine.
 Committed? Yes
+
+
+Reflection:
+Providing a detailed but simple description of what I wanted Copilot to do was the smoothest way of creating the prototype website. So long as I didn’t flood it with too many requests at once or a request too complicated, it worked. It allowed me to keep out any messy mistakes that I might have made or missed if I had given too many instructions at once.
+
+The hardest technical hurdle I faced was the seat reservations resetting whenever the page was refreshed. This issue however was solved relatively simply by asking Copilot to fix the problem.
+
+I could connect the use of Copilot back to my VRIN analysis as well as looking at if it can be copied. Seeing how simple it was to make a prototype website showed me just how easy it would be to make an actual website. This proves how important it is to figure out the most critical resources and use them to your advantage.
