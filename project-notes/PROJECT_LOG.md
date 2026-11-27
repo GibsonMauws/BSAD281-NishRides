@@ -1,3 +1,7 @@
+Gibson Mauws
+NishRides
+https://gibsonmauws.github.io/BSAD281-NishRides/
+
 Session 1 - Nov 27 - Driver: Gibson Mauws
 
 Goal for this session: Create the file and the Find a Ride Tab with filters for seat booking.
